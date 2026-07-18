@@ -271,6 +271,7 @@ const GOODNIGHT_RESPONSES = [
   'sweet dreams 💤',
   'goodnight! sleep tight ✨',
   'nighty night! 🌙',
+  'goodnight my sugarplumm~',
 ];
 
 async function handleGoodnightResponse(message) {
