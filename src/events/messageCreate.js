@@ -38,6 +38,8 @@ export default {
       await handlePrefixCommand(message, client);
 
       await handleLeveling(message, client);
+
+      await handleGoodnightResponse(message);
     } catch (error) {
       logger.error('Error in messageCreate event:', error);
     }
@@ -249,5 +251,40 @@ async function handleLeveling(message, client) {
     }
   } catch (error) {
     logger.error('Error handling leveling for message:', error);
+  }
+}
+
+const GOODNIGHT_TRIGGERS = [
+  'goodnight',
+  'gn',
+  'gnite',
+  'good night',
+  'night',
+  'sleep well',
+  'sweet dreams',
+];
+
+const GOODNIGHT_RESPONSES = [
+  'goodnight!',
+  'gn!',
+  'sleep well 😴',
+  'sweet dreams 💤',
+  'goodnight! sleep tight ✨',
+  'nighty night! 🌙',
+];
+
+async function handleGoodnightResponse(message) {
+  try {
+    const content = message.content.toLowerCase();
+    const matched = GOODNIGHT_TRIGGERS.some((trigger) => content.includes(trigger));
+
+    if (!matched) {
+      return;
+    }
+
+    const response = GOODNIGHT_RESPONSES[Math.floor(Math.random() * GOODNIGHT_RESPONSES.length)];
+    await message.reply(response);
+  } catch (error) {
+    logger.error('Error handling goodnight response:', error);
   }
 }
