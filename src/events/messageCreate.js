@@ -30,6 +30,8 @@ export default {
 
       logger.debug(`Message received from ${message.author.tag}: ${message.content}`);
 
+      await handleGoodnightResponse(message, client);
+
       const countingProcessed = await handleCountingGame(message, client);
       if (countingProcessed) {
         return;
@@ -45,6 +47,16 @@ export default {
     }
   }
 };
+
+async function handleGoodnightResponse(message, client) {
+  try {
+    if (message.content.toLowerCase().includes('goodnight')) {
+      await message.reply('goodnight');
+    }
+  } catch (error) {
+    logger.error('Error handling goodnight response:', error);
+  }
+}
 
 async function handlePrefixCommand(message, client) {
   try {
